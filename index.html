@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BRAND HUB</title>
+<meta name="description" content="브랜드 가이드와 리소스를 한곳에서">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/logo/likelion-symbol.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LIKELION Brand Hub">
+<meta property="og:title" content="LIKELION Brand Hub">
+<meta property="og:description" content="브랜드 가이드와 리소스를 한곳에서">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="home try-3d">
+<h1 class="sr-only">BRAND HUB — 브랜드 가이드 및 리소스</h1>
+
+<main class="stage">
+  <div class="device" id="device">
+    <button class="side-btn side-btn--blue" id="soundBtn" type="button" aria-pressed="true" title="키 소리 켜기/끄기"><span class="sr-only">키 소리</span></button>
+    <span class="side-btn side-btn--nub" aria-hidden="true"></span>
+
+    <div class="body">
+      <div class="screen" aria-live="polite">
+        <p class="screen__text" id="screenText"></p>
+        <div class="screen__foot"><span id="screenPage">P0</span><span id="screenCount">0</span></div>
+      </div>
+      <span class="led" id="led" aria-hidden="true"></span>
+      <nav class="keys" id="keys" aria-label="브랜드허브 메뉴"></nav>
+    </div>
+
+    <button class="knob" id="knob" type="button" aria-label="다이얼 — 스크롤로 선택, 누르면 이동">
+      <span class="knob__cap" id="knobCap">
+        <span class="knob__tick"></span>
+        <!-- 브랜드 심볼 (assets/logo.svg 와 동일) -->
+        <svg class="knob__logo" viewBox="210 210 660 660" aria-hidden="true"><path fill="#FF6000" d="M 673.617188 380.640625 L 858.71875 380.640625 L 673.617188 496.503906 Z M 443.753906 624.621094 L 673.609375 624.621094 L 673.609375 699.355469 L 406.386719 699.355469 L 406.386719 496.503906 L 221.28125 380.640625 L 443.753906 380.640625 Z M 443.753906 624.621094"/></svg>
+      </span>
+    </button>
+  </div>
+  <footer class="foot">© LIKELION Brand Hub</footer>
+</main>
+
+<div class="index" id="index" hidden>
+  <div class="index__panel" id="indexPanel" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="indexTitle">
+    <header class="index__head">
+      <h2 id="indexTitle">전체 목차</h2>
+      <button class="index__close" id="indexClose" type="button" aria-label="닫기">✕</button>
+    </header>
+    <div class="index__grid" id="indexGrid"></div>
+  </div>
+</div>
+
+<!-- 카테고리 창 -->
+<div class="win" id="win" hidden>
+  <div class="win__panel" id="winPanel" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+    <span class="win__grab" aria-hidden="true"></span>
+    <header class="win__bar">
+      <span class="win__chip" id="winChip" aria-hidden="true"></span>
+      <p class="win__title" id="winTitle"><b></b><span class="win__no"></span></p>
+      <div class="win__actions">
+        <div class="win__nav" role="group" aria-label="카테고리 이동">
+          <button class="win__btn" id="winPrev" type="button" title="이전 카테고리 (←)" aria-label="이전 카테고리"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button class="win__btn" id="winNext" type="button" title="다음 카테고리 (→)" aria-label="다음 카테고리"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        <span class="win__sep" aria-hidden="true"></span>
+        <a class="win__btn" id="winExt" href="#" target="_blank" rel="noopener" title="새 탭에서 열기" aria-label="새 탭에서 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a>
+        <button class="win__btn win__close" id="winClose" type="button" title="닫기 (Esc)" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+      </div>
+    </header>
+    <iframe class="win__frame" id="winFrame" title="카테고리 상세"></iframe>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/main3d.js"></script>
+</body>
+</html>

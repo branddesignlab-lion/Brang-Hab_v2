@@ -1,0 +1,9 @@
+{
+  "name": "likelion-brand-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LIKELION Brand Hub prototype (static site)",
+  "scripts": {
+    "dev": "npx --yes live-server --port=3000 --no-css-inject --ignore=node_modules"
+  }
+}
